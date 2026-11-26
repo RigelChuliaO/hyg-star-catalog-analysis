@@ -6,11 +6,10 @@ Derivación y validación de propiedades físicas estelares a partir de un catá
 ![Pandas](https://img.shields.io/badge/Pandas-data--analysis-150458)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-green)
 
-<!-- Sustituir por el diagrama HR exportado a img/diagrama_hr.png -->
 <p align="center">
-  <img src="diagrama_hr.png" alt="Diagrama Hertzsprung-Russell del catálogo HYG v4.2" width="60%">
+  <img src="diagrama_hr.png" alt="Reconstrucción de la Osa Mayor a partir del catálogo HYG v4.2" width="60%">
   <br>
-  <em>Reconstrucción de la constelación de la Osa Mayor apartir de los datos.</em>
+  <em>Reconstrucción de la constelación de la Osa Mayor a partir de los datos.</em>
 </p>
 
 ---
@@ -20,7 +19,7 @@ Derivación y validación de propiedades físicas estelares a partir de un catá
 El catálogo HYG v4.2 contiene posición, magnitud y distancia de más de cien mil estrellas, pero **no contiene su
 temperatura, su color, su tamaño ni su distancia en unidades legibles**. Este trabajo deriva esas cuatro variables
 aplicando relaciones físicas conocidas, **las valida contra casos cuyo valor real se conoce de antemano**, y las usa
-para responder a dos preguntas que el catálogo por sí solo no contesta.
+para responder a cuatro preguntas que el catálogo por sí solo no contesta.
 
 Es un ejercicio completo de análisis de datos sobre un conjunto de observaciones reales: tratamiento de nulos con
 lógica de dominio, decisión razonada sobre los valores atípicos, ingeniería de variables, visualización y sobre
@@ -58,7 +57,7 @@ Para asegurarnos de que los cálculos son correctos, los contrastamos con cuatro
 * **Prueba con el Sol:** Usamos las fórmulas con nuestro Sol para ver si daban el resultado correcto. La temperatura calculada dio casi exacta (5.757 K frente a los 5.772 K reales, un error de menos del 0,3 %) y el tamaño dio exactamente 1,000 (igual al radio solar).
 * **Lista de estrellas más brillantes:** El orden de brillo resultante coincide perfectamente con las estrellas más deslumbrantes que vemos de noche: Sirio, Canopus, Arturo, Rigil Kentaurus y Vega.
 * **Colores coherentes:** Los colores obtenidos coinciden con lo que sabemos de ellas: Sirio se ve blanco-azulada, Betelgeuse naranja y Antares roja.
-* **Mapa de la vida de las estrellas (Diagrama HR):** Al graficar las estrellas por su temperatura y brillo, cada tipo (estrellas jóvenes, gigantes y enanas blancas) aparece ordenado en el lugar que le corresponde. Si las fórmulas hubieran fallado, mateniendo el grafico conocido.
+* **Mapa de la vida de las estrellas (Diagrama HR):** Al graficar las estrellas por su temperatura y brillo, cada tipo (estrellas jóvenes, gigantes y enanas blancas) aparece ordenado en el lugar que le corresponde. Si las fórmulas hubieran fallado, el diagrama no reproduciría esa forma conocida.
 
 ---
 
@@ -90,7 +89,7 @@ Decidimos conservar en el estudio incluso las estrellas con mediciones muy dudos
 El catálogo no se incluye en el repositorio: es de terceros y pesa demasiado para el control de versiones.
 
 ```bash
-git clone https://github.com/TU-USUARIO/hyg-star-catalog-analysis.git
+git clone https://github.com/RigelChuliaO/hyg-star-catalog-analysis.git
 cd hyg-star-catalog-analysis
 
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -111,7 +110,6 @@ El notebook espera encontrar `hyg_v42.csv` en su mismo directorio.
 .
 ├── 01MIAR_ACT_Rigel_Chulia_Ortega.ipynb  
 ├── requirements.txt
-├── .gitignore                             
 ├── LICENSE
 └── README.md
 ```
@@ -139,9 +137,9 @@ El código y el análisis de este repositorio se publican bajo licencia MIT.
 
 ## Autor
 
-**Rigel Chuliá Ortega** — Ingeniero de telecomunicaciones. Máster Universitario en Inteligencia Artificial (VIU).
+**Rigel Chuliá Ortega** — Ingeniero Técnico de Telecomunicación. Máster Universitario en Inteligencia Artificial (VIU).
 
-[LinkedIn](https://www.linkedin.com/in/rigel-chuliá-ortega) · [rigelchulia@gmail.com](mailto:rigelchulia@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/rigel-chulia-ortega/) · [rigelchulia@gmail.com](mailto:rigelchulia@gmail.com)
 
 <details>
 <summary><b>In English</b></summary>
@@ -150,7 +148,7 @@ El código y el análisis de este repositorio se publican bajo licencia MIT.
 
 The HYG catalogue provides position, magnitude and distance for over a hundred thousand stars, but not their
 temperature, colour, size or distance in readable units. This project derives those four properties from known
-physical relations, validates them against cases whose true value is known, and uses them to answer two questions
+physical relations, validates them against cases whose true value is known, and uses them to answer four questions
 the catalogue alone cannot.
 
 **Derived variables:** surface temperature from the B−V colour index (Ballesteros relation), visual colour via Wien's
